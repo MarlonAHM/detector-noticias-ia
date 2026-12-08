@@ -1,0 +1,12 @@
+{
+  "name": "detector-noticias-ia",
+  "version": "1.0.0",
+  "description": "Aplicación web inteligente para detectar noticias falsas con la API gratuita de Groq",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node servidor-local.js",
+    "test": "node tests/pruebas.js"
+  },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,71 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  color: #222;
+  background: #fff;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 10px 15px;
+  line-height: 1.4;
+}
+
+header {
+  border-bottom: 1px solid #999;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+}
+
+.titulo { margin: 5px 0; }
+
+nav a { color: #0645ad; }
+nav a.activo { font-weight: bold; color: #000; text-decoration: none; }
+
+h1 { font-size: 24px; outline: none; }
+h3 { margin-bottom: 5px; }
+
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  padding: 5px;
+}
+
+button { font-size: 14px; padding: 4px 10px; cursor: pointer; }
+
+.contador { font-size: 14px; color: #555; margin: 4px 0 10px; }
+.contador.excedido { color: red; }
+
+.error { color: #b00000; border: 1px solid #b00000; background: #fff0f0; padding: 6px; margin: 8px 0; }
+.exito { color: #1a6b1a; border: 1px solid #2e8b2e; background: #effaef; padding: 6px; margin: 8px 0; }
+.info { color: #1f3f7a; border: 1px solid #6b8cc7; background: #f0f5ff; padding: 6px; margin: 8px 0; }
+.aviso { color: #7a5c00; border: 1px solid #c9a227; background: #fffbea; padding: 6px; margin: 8px 0; }
+
+.resultado { border: 1px solid #999; padding: 10px 15px; }
+.clasificacion { font-size: 20px; font-weight: bold; margin: 5px 0; }
+.confiable { color: #1a7f1a; }
+.falsa { color: #b00000; }
+.verificar { color: #a06a00; }
+
+.texto-analizado { background: #f3f3f3; padding: 8px; font-size: 14px; white-space: pre-wrap; }
+.pequeno { font-size: 13px; color: #666; }
+
+#lista-historial li { margin-bottom: 8px; }
+
+table { border-collapse: collapse; }
+td { border: 1px solid #999; padding: 4px 8px; }
+
+footer { border-top: 1px solid #999; margin-top: 30px; padding-top: 8px; font-size: 13px; color: #666; }
+
+/* Diseño adaptable a celulares */
+@media (max-width: 600px) {
+  body { font-size: 15px; padding: 8px 10px; }
+  .titulo { font-size: 20px; }
+  h1 { font-size: 21px; }
+  nav { line-height: 1.9; }
+  textarea { min-height: 180px; }
+  #form button { width: 100%; margin-bottom: 6px; padding: 9px; font-size: 15px; }
+  [data-ejemplo] { margin: 3px 2px; }
+  .resultado { padding: 8px 10px; }
+  table, td { font-size: 14px; }
+}

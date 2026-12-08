@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detector de noticias falsas</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <header>
+    <h2 class="titulo">Detector de noticias falsas</h2>
+    <nav>
+      <a href="#inicio">Inicio</a> |
+      <a href="#analisis">Análisis</a> |
+      <a href="#resultados">Resultados</a> |
+      <a href="#historial">Historial</a> |
+      <a href="#acerca">Acerca de</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- INICIO -->
+    <section id="inicio">
+      <h1 tabindex="-1">Inicio</h1>
+      <p>Esta aplicación analiza el texto de una noticia usando un modelo de inteligencia artificial y la clasifica en una de tres categorías:</p>
+      <ul>
+        <li><b>Posiblemente confiable:</b> tono neutral, datos concretos y fuentes identificables.</li>
+        <li><b>Posiblemente falsa:</b> lenguaje alarmista, afirmaciones exageradas o sin fuentes, llamados a compartir.</li>
+        <li><b>Requiere verificación:</b> rumores, fuentes anónimas o información sin confirmar.</li>
+      </ul>
+      <h3>¿Cómo funciona?</h3>
+      <ol>
+        <li>Ve a la sección <a href="#analisis">Análisis</a> y pega el texto de una noticia (mínimo 8 palabras).</li>
+        <li>Presiona <b>Analizar noticia</b>. El texto se revisa y se envía al modelo de inteligencia artificial.</li>
+        <li>En <b>Resultados</b> verás la clasificación, el porcentaje de confianza, la explicación y las señales detectadas.</li>
+        <li>Tus consultas quedan guardadas en <b>Historial</b> para volver a verlas sin repetir el análisis.</li>
+      </ol>
+      <p><a href="#analisis">Ir a Análisis</a></p>
+    </section>
+
+    <!-- ANÁLISIS -->
+    <section id="analisis" hidden>
+      <h1 tabindex="-1">Análisis</h1>
+      <p>Pega el texto de la noticia (mínimo 8 palabras, máximo 5000 caracteres).</p>
+      <form id="form" novalidate>
+        <textarea id="texto" rows="12" aria-label="Texto de la noticia"></textarea>
+        <p class="contador">Caracteres: <span id="contador">0 / 5,000</span></p>
+        <div id="mensajes" aria-live="assertive"></div>
+        <button id="btn-analizar" type="submit">Analizar noticia</button>
+        <button id="btn-limpiar" type="button">Limpiar</button>
+      </form>
+      <p>Textos de ejemplo:
+        <button type="button" data-ejemplo="verdadera">Noticia verdadera</button>
+        <button type="button" data-ejemplo="falsa">Noticia falsa</button>
+        <button type="button" data-ejemplo="rumor">Rumor</button>
+        <button type="button" data-ejemplo="incompleta">Texto incompleto</button>
+        <button type="button" data-ejemplo="especiales">Caracteres especiales</button>
+      </p>
+    </section>
+
+    <!-- RESULTADOS -->
+    <section id="resultados" hidden>
+      <h1 tabindex="-1">Resultados</h1>
+      <div id="resultado"></div>
+    </section>
+
+    <!-- HISTORIAL -->
+    <section id="historial" hidden>
+      <h1 tabindex="-1">Historial</h1>
+      <p>Últimas 10 consultas (se guardan en este navegador). <button id="btn-borrar" type="button">Borrar historial</button></p>
+      <ul id="lista-historial"></ul>
+    </section>
+
+    <!-- ACERCA DE -->
+    <section id="acerca" hidden>
+      <h1 tabindex="-1">Acerca de</h1>
+      <h3>Funcionamiento</h3>
+      <ol>
+        <li>El usuario escribe o pega una noticia. Antes de enviarla se valida que no esté vacía ni incompleta.</li>
+        <li>El texto se envía al servidor (<code>/api/analizar</code>), donde está guardada la clave de la API.</li>
+        <li>El servidor envía el texto a un modelo de lenguaje (Llama 3.3 70B o GPT-OSS 120B, según disponibilidad) mediante la API de Groq, que devuelve la clasificación y una explicación.</li>
+        <li>El resultado se muestra en Resultados y se guarda en el Historial. Si se analiza otra vez el mismo texto, se usa el resultado guardado y no se vuelve a consultar la API.</li>
+      </ol>
+      <h3>Limitaciones</h3>
+      <p>El modelo no consulta internet; evalúa el estilo y la plausibilidad del texto. Puede equivocarse, por lo que la información siempre debe confirmarse en fuentes oficiales.</p>
+      <h3>Métricas de la sesión</h3>
+      <table id="metricas"></table>
+    </section>
+  </main>
+
+  <footer>Aplicación web inteligente · Desarrollo de Aplicaciones Web Inteligentes</footer>
+</body>
+</html>
